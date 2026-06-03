@@ -1,0 +1,24 @@
+# Terraform local state and cache
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local secrets / env-specific values
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+*.tfvars.json
+*.lock.hcl
+
+# Generated Client VPN certificates and OpenVPN config
+.client-vpn-*.crt
+.client-vpn-*.key
+client-vpn*.ovpn
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

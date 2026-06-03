@@ -1,0 +1,41 @@
+# Copy this file to terraform.tfvars and edit values.
+# IMPORTANT: terraform.tfvars is gitignored. Do not commit AWS credentials or secrets.
+
+project_name = "eks-private-vpn"
+environment  = "dev"
+aws_region   = "region-name" # e.g. us-east-1
+
+# Recommended auth method:
+aws_profile = "profile-name"
+
+# Optional only for local sandbox testing. Prefer AWS_PROFILE or env vars instead.
+# aws_access_key = "AKIA..."
+# aws_secret_key = "..."
+
+vpc_cidr               = "cidr-block-for-vpc" # e.g. 10.X.0.0/16
+client_vpn_client_cidr = "cidr-block-for-client-vpn-clients" # e.g. 10.Y.0.0/16 (must not overlap with VPC CIDR)
+
+# Default is private-only Kubernetes API. Keep false when using Client VPN.
+cluster_endpoint_public_access = false
+
+# Optional: add IAM principals that should get cluster-admin access.
+# Example IAM user:
+# eks_admin_principal_arns = ["arn:aws:iam::123456789012:user/dhanush"]
+# Example IAM role:
+# eks_admin_principal_arns = ["arn:aws:iam::123456789012:role/AdminRole"]
+
+eks_managed_node_groups = {
+  default = {
+    ami_type       = "AL2023_x86_64_STANDARD"
+    instance_types = ["t3.medium"]
+    capacity_type  = "ON_DEMAND"
+    min_size       = 1
+    max_size       = 3
+    desired_size   = 2
+    disk_size      = 30
+  }
+}
+
+tags = {
+  Owner = "Dhanush"
+}
